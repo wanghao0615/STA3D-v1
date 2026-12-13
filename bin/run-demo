@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (( $# > 1 )) || [[ ${1:-} == --help ]]; then
+  echo "Usage: ./run-demo [output_prefix]"
+  exit "$(( $# > 1 ? 2 : 0 ))"
+fi
+if [[ $(uname -sm) != 'Linux x86_64' ]]; then
+  echo "This package requires Linux x86-64." >&2
+  exit 1
+fi
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+inputs="$root/examples/common"
+export LD_LIBRARY_PATH="$root/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export TCL_LIBRARY="$root/share/tcl8.6"
+exec "$root/bin/sta3d-demo" \
+  "$inputs/tech.lef" "$inputs/bottom.lef" "$inputs/upper.lef" \
+  "$inputs/bottom.lib" "$inputs/upper.lib" "$inputs/design.def" \
+  "$inputs/design.v" "$inputs/design.sdc" "$inputs/hbt.tsv" "${1:-result}" --local-trials

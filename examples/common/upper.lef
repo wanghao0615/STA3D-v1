@@ -1,0 +1,26 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+MACRO INV_upper
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  SIZE 1 BY 1 ;
+  SYMMETRY X Y ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2_m ;
+      RECT 0.10 0.10 0.25 0.25 ;
+    END
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2_m ;
+      RECT 0.75 0.10 0.90 0.25 ;
+    END
+  END Y
+END INV_upper
+END LIBRARY

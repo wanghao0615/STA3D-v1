@@ -1,8 +1,15 @@
-/.sta3d/
+# Keep build inputs and private engine sources out of the runtime tree.
+/src/
+/test/
 /build*/
-/sta3d-install/
-/result*.spef
-/result*.rpt
-/result*.csv
-/verification/
+/include/lgista/
 *.tar.gz
+*.patch
+*.hh
+*.cc
+*.spef
+*.csv
+*.rpt
+/verification/
+/examples/corners_demo/run_corners
+/examples/cpu_demo/run_cpu

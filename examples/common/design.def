@@ -1,0 +1,25 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN demo ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 100000 100000 ) ;
+COMPONENTS 2 ;
+- b0 INV_bottom + PLACED ( 10000 10000 ) N ;
+- t0 INV_upper + PLACED ( 80000 80000 ) N ;
+END COMPONENTS
+PINS 3 ;
+- clk + NET clk + DIRECTION INPUT + USE CLOCK
+  + LAYER M2 ( 0 0 ) ( 100 100 ) + FIXED ( 1000 2000 ) N ;
+- in + NET in + DIRECTION INPUT + USE SIGNAL
+  + LAYER M2 ( 0 0 ) ( 100 100 ) + FIXED ( 1000 10000 ) N ;
+- out + NET out + DIRECTION OUTPUT + USE SIGNAL
+  + LAYER M2_m ( 0 0 ) ( 100 100 ) + FIXED ( 90000 80000 ) N ;
+END PINS
+NETS 4 ;
+- clk ( PIN clk ) + USE CLOCK ;
+- in ( PIN in ) ( b0 A ) + USE SIGNAL ;
+- cross_die ( b0 Y ) ( t0 A ) + USE SIGNAL ;
+- out ( t0 Y ) ( PIN out ) + USE SIGNAL ;
+END NETS
+END DESIGN

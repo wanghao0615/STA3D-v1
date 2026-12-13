@@ -1,0 +1,3 @@
+lib/* binary
+bin/sta3d-demo binary
+share/tcl8.6/** -text
