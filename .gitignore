@@ -1,0 +1,8 @@
+/.sta3d/
+/build*/
+/sta3d-install/
+/result*.spef
+/result*.rpt
+/result*.csv
+/verification/
+*.tar.gz
